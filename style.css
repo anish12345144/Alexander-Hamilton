@@ -1,0 +1,281 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0f1724;
+  --muted:#9ca3af;
+  --text:#e6eef6;
+  --accent:#1e40af;
+  --gold:#facc15;
+}
+
+/* ========== Base ========== */
+*{ box-sizing:border-box; }
+
+html, body{
+  margin:0;
+  padding:0;
+  font-family:"Segoe UI", Roboto, Arial, sans-serif;
+  scroll-behavior:smooth;
+  background: linear-gradient(180deg, var(--bg), #07101a 120%);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ========== Header / Title ========== */
+header{
+  padding:22px 14px 8px;
+  text-align:center;
+  background:linear-gradient(180deg,var(--panel),rgba(8,16,26,0.6));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.site-title{
+  margin:0;
+  font-size:1.9rem;
+  letter-spacing:0.6px;
+  font-weight:600;
+  color:var(--text);
+  text-shadow:0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Hide header until scroll (used on index) */
+.hidden-header { opacity:0; transform:translateY(-20px); transition:all 0.5s ease; }
+.show-header    { opacity:1; transform:translateY(0); }
+
+/* ========== Side Nav (full-height, breathing, glow) ========== */
+.sidenav{
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  height:100vh;
+  min-height:100vh;
+  width:8px; /* slim */
+  background: rgba(10,18,30,0.85);
+  z-index:1200;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  padding-top:12px;
+  border-radius:0 12px 12px 0;
+  backdrop-filter: blur(6px);
+  border:1px solid rgba(255,255,255,0.03);
+
+  /* show/hide controlled by .visible */
+  opacity:0;
+  pointer-events:none;
+
+  /* smoother open */
+  transition:
+    width .42s cubic-bezier(.22,.61,.36,1), /* power-ease */
+    opacity .28s ease;
+
+  /* breathing + glow */
+  animation: pulseWidth 2.2s ease-in-out infinite, goldGlow 2.2s ease-in-out infinite;
+}
+
+/* gold accent edge via pseudo-element for crisp glow */
+.sidenav::after{
+  content:"";
+  position:absolute;
+  right:-1px;
+  top:0;
+  bottom:0;
+  width:2px;
+  border-radius:0 12px 12px 0;
+  background: linear-gradient(to bottom, rgba(250,204,21,0), rgba(250,204,21,.85), rgba(250,204,21,0));
+  opacity:.85;
+  pointer-events:none;
+  transition: opacity .25s ease;
+}
+
+.sidenav.visible{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* expand on hover; pause idle animations; soften glow */
+.sidenav:hover{
+  width:220px;
+  animation:none;
+  overflow-y:auto;
+}
+.sidenav:hover::after{
+  opacity:.2; /* tone down edge while open */
+}
+
+/* links */
+.sidenav a{
+  display:block;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:600;
+  padding:14px 18px;
+  border-radius:8px;
+  white-space:nowrap;
+
+  /* hidden & slightly left while collapsed */
+  opacity:0;
+  transform:translateX(-10px);
+
+  /* nice reveal on hover with stagger */
+  transition:
+    opacity .32s ease,
+    transform .32s ease,
+    background .22s ease,
+    color .22s ease;
+}
+
+/* staggered reveal */
+.sidenav:hover a{ opacity:1; transform:translateX(0); }
+.sidenav:hover a:nth-child(1){ transition-delay: .04s; }
+.sidenav:hover a:nth-child(2){ transition-delay: .08s; }
+.sidenav:hover a:nth-child(3){ transition-delay: .12s; }
+.sidenav:hover a:nth-child(4){ transition-delay: .16s; }
+.sidenav:hover a:nth-child(5){ transition-delay: .20s; }
+.sidenav:hover a:nth-child(6){ transition-delay: .24s; }
+
+.sidenav a:hover{
+  transform:translateY(-2px);
+  background:rgba(30,64,175,0.12);
+  color:var(--gold);
+}
+
+/* active link (script applies .active) */
+.sidenav a.active{
+  background:linear-gradient(90deg,var(--accent),#2b6bed);
+  color:var(--gold);
+  box-shadow:0 6px 20px rgba(30,64,175,0.18);
+}
+
+/* idle breathing width */
+@keyframes pulseWidth{
+  0%,100%{ width:8px; }
+  50%    { width:14px; }
+}
+
+/* gold glow pulse (subtle) */
+@keyframes goldGlow{
+  0%,100%{
+    box-shadow:
+      0 12px 34px rgba(2,6,12,0.6),
+      inset -2px 0 4px -1px rgba(250,204,21,0.35);
+  }
+  50%{
+    box-shadow:
+      0 14px 40px rgba(2,6,12,0.65),
+      inset -2px 0 6px -1px rgba(250,204,21,0.9);
+  }
+}
+
+/* ========== Main Content ========== */
+main{
+  max-width:900px;
+  margin:28px auto 60px;
+  padding:20px;
+  animation:fadeInUp .9s ease both;
+}
+
+/* ensure no gray boxes */
+main, section, .overview, .landing, .hero{
+  background:transparent !important;
+  box-shadow:none !important;
+  border:none !important;
+}
+
+/* ========== Landing (Intro) ========== */
+.landing{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.landing h1{
+  font-size:3rem;
+  margin-bottom:0.5em;
+  color:#22567f; /* darker blue title */
+}
+.scroll-hint,
+.scroll-down{
+  display:block;
+  margin-top:2em;
+  opacity:0.85;
+  color:var(--text);
+  text-decoration:none;
+  font-size:1.05rem;
+  animation:bounce 1.5s infinite;
+}
+
+/* ========== Sections / Typography ========== */
+.overview, main { color: var(--text); }
+.overview h2, main h2{
+  font-size:2rem;
+  margin-bottom:1rem;
+  color: var(--text);
+}
+figure{ margin:0 0 18px 0; text-align:center; }
+figure img{
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:0 auto;
+  border-radius:12px;
+  box-shadow:0 12px 34px rgba(2,6,12,0.6);
+  transition:transform .35s ease, box-shadow .35s ease;
+  object-fit:cover;
+}
+figure img:hover{
+  transform:scale(1.03);
+  box-shadow:0 18px 48px rgba(2,6,12,0.7);
+}
+figcaption{ margin-top:10px; color:var(--muted); font-size:.95rem; }
+
+p{ color:rgba(230,238,246,0.92); line-height:1.65; }
+ul.facts{ padding-left:16px; margin:10px 0 0; }
+ul.facts li{ margin:10px 0; color:rgba(230,238,246,0.95); }
+
+/* Footer */
+footer{
+  margin-top:40px;
+  padding:22px 14px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.95rem;
+  border-top:1px solid rgba(255,255,255,0.02);
+}
+
+/* ========== Animations ========== */
+@keyframes fadeInUp{
+  from{ opacity:0; transform:translateY(18px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+@keyframes bounce{
+  0%,100%{ transform:translateY(0); }
+  50%    { transform:translateY(8px); }
+}
+
+/* ========== Reduced Motion Respect ========== */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+
+/* ========== Small screens ========== */
+@media (max-width:640px){
+  .site-title{ font-size:1.4rem; }
+  .sidenav{ width:12px; border-radius:12px; }
+  .sidenav:hover{ width:160px; }
+  .sidenav a{ padding:10px; }
+}
+/* Make images a little smaller on larger screens */
+@media (min-width: 641px){
+  figure img { max-width: 80%; }   /* was 100% */
+}
+
+@media (min-width: 1280px){
+  figure img { max-width: 70%; }   /* a touch smaller on very wide displays */
+}
+
+/* Keep images full-width on small screens */
+@media (max-width: 640px){
+  figure img { max-width: 100%; }
+}
